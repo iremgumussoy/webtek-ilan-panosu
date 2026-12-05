@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staj ve İş İlanı Panosu</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="stil.css">
   <script src="form.js" defer></script>
 </head>
 <body>
@@ -20,27 +19,12 @@
   <main>
     <section id="ilanlar-bolumu">
       <h2>Açık İlanlar</h2>
-
-      <div class="filtre-cubugu">
-        <div>
-          <label for="alan-filtre">Alana göre filtrele:</label>
-          <select id="alan-filtre">
-            <option value="hepsi">Tüm Alanlar</option>
-            <option value="on-yuz">Ön yüz</option>
-            <option value="arka-uc">Arka uç</option>
-            <option value="veri">Veri</option>
-            <option value="sistem">Sistem</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="arama">İlan veya kurum ara:</label>
-          <input type="search" id="arama" placeholder="Örn: Staj, İstanbul, Veri...">
-        </div>
-      </div>
-
       <p id="durum" role="status"></p>
-      <ul id="ilanlar"></ul>
+      <ul id="ilanlar">
+        <li class="kart"><h3>Örnek İlan 1</h3><p>5. adımda JSON verisiyle dolacak.</p></li>
+        <li class="kart"><h3>Örnek İlan 2</h3><p>Izgara düzeni deneme kartı.</p></li>
+        <li class="kart"><h3>Örnek İlan 3</h3><p>Izgara düzeni deneme kartı.</p></li>
+      </ul>
     </section>
 
     <section id="basvuru-bolumu">

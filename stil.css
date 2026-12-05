@@ -1,13 +1,13 @@
 :root {
-  --ton: 10; /* 370 mod 360 = 10 */
-  --ana-renk: hsl(var(--ton), 75%, 38%);
-  --ana-renk-koyu: hsl(var(--ton), 80%, 26%);
-  --vurgu-acik: hsl(var(--ton), 85%, 95%);
-  --arka-plan: hsl(var(--ton), 25%, 97%);
+  --ton: 10;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 70% 25%);
+  --vurgu-acik: hsl(var(--ton) 85% 95%);
+  --arka-plan: hsl(var(--ton) 25% 97%);
   --kart-arka: #ffffff;
   --metin: #1e293b;
   --ikincil-metin: #475569;
-  --sinir: hsl(var(--ton), 25%, 86%);
+  --sinir: hsl(var(--ton) 25% 86%);
   --yaricap: 10px;
 }
 
@@ -24,7 +24,7 @@ body {
 }
 
 header {
-  background-color: var(--ana-renk);
+  background-color: var(--ana);
   color: #ffffff;
   padding: 1.25rem 1.5rem;
   display: flex;
@@ -54,7 +54,7 @@ nav a {
 
 nav a:hover,
 nav a:focus-visible {
-  background-color: var(--ana-renk-koyu);
+  background-color: var(--ana-koyu);
   outline: 2px solid #ffffff;
 }
 
@@ -76,27 +76,12 @@ section {
 
 h2 {
   margin-top: 0;
-  color: var(--ana-renk-koyu);
+  color: var(--ana-koyu);
   border-bottom: 2px solid var(--vurgu-acik);
   padding-bottom: 0.5rem;
 }
 
-/* Filtreleme ve Arama Çubuğu */
-.filtre-cubugu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.filtre-cubugu div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  flex: 1 1 200px;
-}
-
-/* Duyarlı İlan Kartları Izgarası */
+/* Adım 4: Duyarlı İlan Izgarası (375px tek sütun, 1200px en az 2 sütun) */
 #ilanlar {
   list-style: none;
   padding: 0;
@@ -106,59 +91,16 @@ h2 {
   gap: 1.25rem;
 }
 
-.ilan-karti {
+.kart {
   border: 1px solid var(--sinir);
   border-radius: var(--yaricap);
   padding: 1.25rem;
   background-color: var(--arka-plan);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
 }
 
-.ilan-karti h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--ana-renk-koyu);
-}
-
-.ilan-kurum {
-  margin: 0;
-  font-weight: 600;
-  color: var(--metin);
-}
-
-.ilan-etiketler {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-}
-
-.etiket {
-  background-color: var(--vurgu-acik);
-  color: var(--ana-renk-koyu);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.ilan-sec-btn {
-  background-color: var(--ana-renk);
-  color: #ffffff;
-  border: none;
-  padding: 0.55rem 0.9rem;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: flex-start;
-}
-
-.ilan-sec-btn:hover {
-  background-color: var(--ana-renk-koyu);
+.kart h3 {
+  margin-top: 0;
+  color: var(--ana-koyu);
 }
 
 /* Form Düzeni */
@@ -189,7 +131,6 @@ input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="url"],
-input[type="search"],
 select {
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--sinir);
@@ -200,12 +141,12 @@ select {
 
 input:focus,
 select:focus {
-  outline: 2px solid var(--ana-renk);
-  border-color: var(--ana-renk);
+  outline: 2px solid var(--ana);
+  border-color: var(--ana);
 }
 
 button[type="submit"] {
-  background-color: var(--ana-renk);
+  background-color: var(--ana);
   color: #ffffff;
   border: none;
   padding: 0.75rem 1.25rem;
@@ -217,13 +158,13 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-  background-color: var(--ana-renk-koyu);
+  background-color: var(--ana-koyu);
 }
 
 #durum,
 #basvuru-ileti {
   font-weight: 600;
-  color: var(--ana-renk-koyu);
+  color: var(--ana-koyu);
   margin-top: 0.5rem;
 }
 

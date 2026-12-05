@@ -1,5 +1,5 @@
 :root {
-  --ton: 370; 
+  --ton: 10; /* 370 mod 360 = 10 */
   --ana-renk: hsl(var(--ton), 75%, 38%);
   --ana-renk-koyu: hsl(var(--ton), 80%, 26%);
   --vurgu-acik: hsl(var(--ton), 85%, 95%);
@@ -81,6 +81,86 @@ h2 {
   padding-bottom: 0.5rem;
 }
 
+/* Filtreleme ve Arama Çubuğu */
+.filtre-cubugu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filtre-cubugu div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 200px;
+}
+
+/* Duyarlı İlan Kartları Izgarası */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.ilan-karti {
+  border: 1px solid var(--sinir);
+  border-radius: var(--yaricap);
+  padding: 1.25rem;
+  background-color: var(--arka-plan);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ilan-karti h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ana-renk-koyu);
+}
+
+.ilan-kurum {
+  margin: 0;
+  font-weight: 600;
+  color: var(--metin);
+}
+
+.ilan-etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.etiket {
+  background-color: var(--vurgu-acik);
+  color: var(--ana-renk-koyu);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ilan-sec-btn {
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.ilan-sec-btn:hover {
+  background-color: var(--ana-renk-koyu);
+}
+
 /* Form Düzeni */
 form {
   display: grid;
@@ -109,6 +189,7 @@ input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="url"],
+input[type="search"],
 select {
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--sinir);
@@ -139,10 +220,11 @@ button[type="submit"]:hover {
   background-color: var(--ana-renk-koyu);
 }
 
+#durum,
 #basvuru-ileti {
   font-weight: 600;
   color: var(--ana-renk-koyu);
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 footer {

@@ -1,0 +1,153 @@
+:root {
+  --ton: 370; 
+  --ana-renk: hsl(var(--ton), 75%, 38%);
+  --ana-renk-koyu: hsl(var(--ton), 80%, 26%);
+  --vurgu-acik: hsl(var(--ton), 85%, 95%);
+  --arka-plan: hsl(var(--ton), 25%, 97%);
+  --kart-arka: #ffffff;
+  --metin: #1e293b;
+  --ikincil-metin: #475569;
+  --sinir: hsl(var(--ton), 25%, 86%);
+  --yaricap: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--arka-plan);
+  color: var(--metin);
+  line-height: 1.6;
+}
+
+header {
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--ana-renk-koyu);
+  outline: 2px solid #ffffff;
+}
+
+main {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+section {
+  background-color: var(--kart-arka);
+  border: 1px solid var(--sinir);
+  border-radius: var(--yaricap);
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--ana-renk-koyu);
+  border-bottom: 2px solid var(--vurgu-acik);
+  padding-bottom: 0.5rem;
+}
+
+/* Form Düzeni */
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 540px;
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+form div:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--sinir);
+  border-radius: 6px;
+  font: inherit;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--ana-renk);
+  border-color: var(--ana-renk);
+}
+
+button[type="submit"] {
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  justify-self: start;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--ana-renk-koyu);
+}
+
+#basvuru-ileti {
+  font-weight: 600;
+  color: var(--ana-renk-koyu);
+  margin-top: 0.75rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--ikincil-metin);
+  font-size: 0.9rem;
+}

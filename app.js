@@ -55,10 +55,26 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // gövde de asenkron okunur, await şart
 
-    ciz(ilanlar);
+    suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
+// Seçili alana ve aranan metne uyan ilanları bulur, çizer.
+function suz() {
+  const alan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
 
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUyar = alan === "" || ilan.alan === alan;
+    const metinUyar =
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan);
+    return alanUyar && metinUyar;
+  });
+
+  ciz(sonuc);
+}
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
 baslat();
